@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+<style>
+body{margin:0;color:white;font-family:Arial, sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;text-align:center;padding:20px;background:linear-gradient(135deg,#ff9eb5,#ffc6da,#ff82ac);overflow:hidden;}
+.screen{display:none;}
+.active{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;}
+button{padding:10px 25px;margin:10px;border:none;border-radius:25px;font-size:18px;cursor:pointer;background:white;color:#ff3c84;font-weight:bold;box-shadow:0 0 10px rgba(255,255,255,0.5);}
+.no{position:relative;}
+.sticker{width:120px;margin-bottom:10px;}
+.flip{transform:scaleX(-1);}
+audio{display:none;}
+</style>
+</head>
+<body>
+
+<audio id="bgm" autoplay loop><source src="assets/lover.mp3" type="audio/mpeg"></audio>
+
+<div class="screen active" id="s1">
+<img src="assets/sticker_25.avif" class="sticker">
+<h2>Do you promise to stay with me in 2025? 🥺</h2>
+<button class="yes" data-next="s2">YES 💞</button><button class="no">NO 😐</button>
+</div>
+
+<div class="screen" id="s2">
+<img src="assets/sticker_22.avif" class="sticker">
+<h2>Do you like me? Even a little bit? 👉👈</h2>
+<button class="yes" data-next="sRomantic">YES 😳</button><button class="no">NO 😠</button>
+</div>
+
+<div class="screen" id="sRomantic">
+<img src="assets/sticker_2.avif" class="sticker">
+<h2>Will you be mine this year? 🥺❤️</h2>
+<button class="yes" data-next="s3">YES 💘</button><button class="no">NO 😳</button>
+</div>
+
+<div class="screen" id="s3">
+<img src="assets/sticker_17.avif" class="sticker flip">
+<h2>Will you give me a chance this year? ❤️</h2>
+<button class="yes" onclick="location.href='page2.html'">YES 💗</button><button class="no">NO 🙄</button>
+</div>
+
+<script>
+document.querySelectorAll('.yes').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const next=btn.getAttribute('data-next');
+    if(next){
+      document.querySelector('.active').classList.remove('active');
+      document.getElementById(next).classList.add('active');
+    }
+  });
+});
+document.querySelectorAll('.no').forEach(btn=>{
+  btn.addEventListener('mouseover', ()=>{
+    const x=Math.random()*200-100;const y=Math.random()*200-100;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+  });
+});
+document.body.addEventListener('click',()=>{document.getElementById("bgm").play();},{once:true});
+</script>
+
+</body>
+</html>
